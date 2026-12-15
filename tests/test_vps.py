@@ -39,3 +39,10 @@ def test_discount_percent_inclusive_slabs():
     assert billing.discount_percent(5000) == 5
     assert billing.discount_percent(19999) == 5
     assert billing.discount_percent(20000) == 10
+
+
+def test_add_line_avoids_mutable_default():
+    first = billing.add_line("Parcel VPS1001", 100)
+    second = billing.add_line("Parcel VPS1002", 90)
+    assert len(first) == 1
+    assert second == [{"description": "Parcel VPS1002", "amount": 90}]
